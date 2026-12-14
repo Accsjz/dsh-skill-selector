@@ -1,0 +1,40 @@
+.dss-launch,.dss-dialog button{cursor:pointer;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;background:none;color:inherit;white-space:nowrap;border-radius:8px;padding:6px 9px}
+.dss-launch{font-size:13px;color:var(--dsw-alias-label-secondary,#697586);height:30px}
+.dss-launch span{font-size:11px;background:#11927618;padding:1px 5px;border-radius:6px;color:#119276}
+.dss-launch:hover,.dss-dialog button:hover{background:#8295aa1c}
+.dss-dialog{--paper:#fff;--ink:#1b2a36;--muted:#637183;--line:#e1e7eb;--wash:#f3f6f8;--accent:#05735d;--tint:#e9f7f2;position:fixed;inset:0;margin:auto;width:min(620px,94vw);max-width:94vw;max-height:90dvh;overflow:hidden;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:0;border-radius:20px;box-shadow:0 22px 84px #0a20322e;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif;text-align:left}
+.dss-dialog::backdrop{background:#0a182d52;backdrop-filter:blur(3px)}
+.dss-dialog *{box-sizing:border-box}
+.dss-dialog button:disabled{cursor:default;opacity:.45}
+.dss-surface{display:flex;flex-direction:column;max-height:89dvh;padding:20px 22px 0}
+.dss-surface :is(header,nav,footer,form,.dss-search,.dss-groups,.dss-tag){display:flex;align-items:center;gap:7px}
+.dss-dialog h2{margin:0 auto 0 3px;font-size:18px;font-weight:650;color:inherit}
+.dss-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--tint);color:var(--accent)}
+.dss-tabs{display:grid;grid-template-columns:repeat(4,1fr);padding:4px;background:var(--wash);border-radius:11px;margin-top:16px}
+.dss-dialog button[aria-pressed=true]{color:var(--accent);font-weight:600;background:var(--paper);box-shadow:0 1px 4px #18375414}
+.dss-note,.dss-dialog footer span,.dss-empty{font-size:13px;color:var(--muted)}
+.dss-note{margin:9px 0 16px}
+.dss-dialog input:not([type=checkbox]){background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:8px 12px;font:inherit;border-radius:10px;min-width:0;flex:1}
+.dss-dialog input:focus-visible,.dss-dialog button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.dss-dialog .dss-groups{flex-wrap:wrap;margin-top:9px;max-height:78px;overflow:auto}
+.dss-dialog .dss-tag{gap:0;background:var(--wash);border-radius:9px}
+.dss-dialog .dss-groups button{font-size:12px;padding:4px 7px}
+.dss-dialog .dss-link{color:var(--accent)}
+.dss-dialog nav{padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;overflow:auto}
+.dss-dialog nav button[aria-pressed=true]{background:var(--tint);box-shadow:none}
+.dss-dialog nav .dss-link{margin-left:auto}
+.dss-list{min-height:60px;height:clamp(120px,37dvh,360px);overflow-y:auto;overscroll-behavior:contain;padding:5px 2px;scrollbar-width:thin}
+.dss-row{display:flex;cursor:pointer;gap:11px;padding:10px;border-radius:10px;margin:2px 0;overflow-wrap:anywhere}
+.dss-row:hover{background:var(--wash)}
+.dss-row.chosen{background:var(--tint)}
+.dss-row input{accent-color:var(--accent);flex-shrink:0;width:16px;height:16px;margin:3px 0 0}
+.dss-row strong{font-size:14px;font-weight:600}
+.dss-row small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.55;margin-top:3px;color:var(--muted)}
+.dss-row em{font-style:normal;font-size:11px;display:inline-block;color:var(--accent);margin-left:10px}
+.dss-empty{padding:30px 0;text-align:center}
+.dss-dialog [role=alert]{color:#c75334;padding:8px 0}
+.dss-dialog footer{border-top:1px solid var(--line);padding:14px 0 17px}
+.dss-dialog footer span{margin-right:auto}
+.dss-dialog .dss-primary,.dss-dialog .dss-primary:hover{background:#06765f;color:white;font-weight:600;padding:9px 15px;border-radius:10px}
+@media(prefers-color-scheme:dark){.dss-dialog{--paper:#20262e;--wash:#2c333c;--muted:#acbac9;--ink:#f2f5f9;--line:#394553;--accent:#73dec1;--tint:#193c36}}
+@media(max-width:490px){.dss-surface{padding:12px 12px 0}.dss-dialog button{font-size:12px;padding:6px 5px}.dss-dialog nav{gap:1px}.dss-dialog footer span{font-size:11px}.dss-dialog .dss-primary{padding:8px}.dss-tabs{margin-top:10px}}

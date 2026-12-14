@@ -1,0 +1,70 @@
+{
+  "name": "dsh-skill-selector",
+  "version": "0.1.0",
+  "description": "DSH 技能选择器 · 发送前推荐与确认、会话白名单、自定义分组",
+  "main": "./lib/index.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "smoke": "npm run build && node scripts/smoke.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm run build && npm test",
+    "prepack": "npm run check"
+  },
+  "keywords": ["deepseek-harness", "dsh", "dsh-plugin", "skill-selector"],
+  "repository": {"type": "git", "url": "git+https://github.com/Accsjz/dsh-skill-selector.git"},
+  "homepage": "https://github.com/Accsjz/dsh-skill-selector#readme",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "zod": "4.4.3",
+    "@deepseek-ai/dsh": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-agent": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-client-ui-conversation": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-client-ui-skill": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-skill-filesystem": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-tool-skill": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-typert-registry": "0.2.2-rc.1",
+    "esbuild": "0.25.12",
+    "playwright-core": "1.61.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=22.19",
+    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-api-remotes"
+      ],
+      "immediately": true
+    }
+  },
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@deepseek-ai/cordis": "^4.1.0",
+    "@deepseek-ai/dsh-skill": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-llm": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.2.2-rc.1 <0.3.0-0"
+  }
+}
